@@ -1,0 +1,432 @@
+/* NavOCR project page additions.
+   Template styles stay untouched in index.css; everything page-specific lives here. */
+
+:root {
+  /* Chart colors: validated categorical palette for a white surface */
+  --chart-blue: #257de0;
+  --chart-orange: #f47230;
+  --chart-aqua: #00b894;
+  --chart-muted: #b0b5bd;
+  --chart-baseline: #c2c2c2;
+  --chart-ink: #191919;
+  --chart-ink-secondary: #666666;
+}
+
+/* ---------- Hero ---------- */
+.author-notes {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ---------- Teaser ---------- */
+.teaser video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+}
+
+.teaser .subtitle {
+  margin-top: 1.5rem;
+}
+
+/* ---------- Section text and figures ---------- */
+/* .hero is a flex column, so a container with auto margins would shrink to its content */
+.section.hero > .container {
+  width: 100%;
+}
+
+.section-lead {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.subsection-title {
+  margin-top: 3rem;
+  margin-bottom: 1rem !important;
+  font-weight: 700 !important;
+  color: var(--text-primary);
+}
+
+.subsection-title:first-of-type {
+  margin-top: 0;
+}
+
+.paper-figure {
+  margin: 0 0 2rem;
+}
+
+.paper-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background: #ffffff;
+}
+
+.paper-figure figcaption,
+.comparison-caption,
+.chart-note {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+.pipeline-steps {
+  margin: 0 0 0 1.25rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.pipeline-steps li + li {
+  margin-top: 1rem;
+}
+
+.pipeline-steps strong {
+  color: var(--text-primary);
+}
+
+/* ---------- Comparison sliders ---------- */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+
+.comparison-item {
+  min-width: 0;
+}
+
+img-comparison-slider {
+  display: block;
+  width: 100%;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  --divider-width: 2px;
+  --divider-color: #ffffff;
+  --default-handle-opacity: 1;
+}
+
+img-comparison-slider:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+img-comparison-slider figure {
+  position: relative;
+  margin: 0;
+}
+
+img-comparison-slider img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+img-comparison-slider figcaption {
+  position: absolute;
+  top: 0.5rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  background: rgb(15 23 42 / 0.8);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+img-comparison-slider [slot="first"] figcaption {
+  left: 0.5rem;
+}
+
+img-comparison-slider [slot="second"] figcaption {
+  right: 0.5rem;
+}
+
+.box-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.box-legend__key {
+  display: inline-block;
+  width: 1.1rem;
+  height: 0.75rem;
+  margin-right: 0.4rem;
+  border: 2px solid;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+.box-legend__key--correct {
+  border-color: #2ea043;
+}
+
+.box-legend__key--wrong {
+  border-color: #dc3c3d;
+}
+
+/* ---------- Tables ---------- */
+.results-table {
+  font-size: 0.95rem;
+}
+
+/* Captions sit outside .table-container so they stay readable while a wide table scrolls */
+.table-caption {
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+.results-table th,
+.results-table td {
+  vertical-align: middle;
+}
+
+.results-table thead th {
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.results-table tbody th {
+  min-width: 9.5rem; /* keep method names readable; a wide table scrolls instead of squeezing them */
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.results-table td,
+.results-table thead th:not(:first-child) {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.results-table tbody + tbody {
+  border-top: 2px solid var(--border-color);
+}
+
+.results-table .is-ours th {
+  font-weight: 700;
+}
+
+.stats-table tbody th {
+  width: 55%;
+}
+
+.stats-table td,
+.stats-table thead th:not(:first-child) {
+  text-align: left;
+}
+
+.stats-table .stats-group th {
+  background: var(--background-accent);
+  font-weight: 700;
+}
+
+/* ---------- Charts ---------- */
+.chart-card {
+  margin: 0 0 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background: #ffffff;
+}
+
+.chart-title {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--chart-ink);
+}
+
+/* Tall segmented bar: one whole split into parts, 2px surface gaps */
+.segmented-bar {
+  display: flex;
+  gap: 2px;
+  height: 28px;
+}
+
+.segmented-bar__part {
+  display: flex;
+  align-items: center;
+  flex-basis: 0;
+  min-width: 0;
+  text-indent: 0.5rem; /* not padding: padding would distort the proportional widths */
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* flex-grow carries the hours reported in the paper: 10 h / 6 h / 6 h */
+.segmented-bar__part--collection {
+  flex-grow: 10;
+  background: var(--chart-blue);
+}
+
+.segmented-bar__part--filtering {
+  flex-grow: 6;
+  background: var(--chart-orange);
+}
+
+.segmented-bar__part--training {
+  flex-grow: 6;
+  background: var(--chart-aqua);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  color: var(--chart-ink-secondary);
+}
+
+.chart-swatch {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.4rem;
+  border-radius: 2px;
+  vertical-align: baseline;
+}
+
+.chart-swatch--collection {
+  background: var(--chart-blue);
+}
+
+.chart-swatch--filtering {
+  background: var(--chart-orange);
+}
+
+.chart-swatch--training {
+  background: var(--chart-aqua);
+}
+
+/* Horizontal bars on a 0-1 scale; one emphasized series, the rest muted */
+.bar-chart {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.bar-chart__row {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  column-gap: 1rem;
+  align-items: center;
+}
+
+.bar-chart__label {
+  font-size: 0.9rem;
+  line-height: 1.3;
+  color: var(--chart-ink);
+  text-align: right;
+}
+
+.bar-chart__track {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-left: 1px solid var(--chart-baseline);
+}
+
+.bar-chart__bar {
+  height: 20px;
+  border-radius: 0 4px 4px 0;
+  background: var(--chart-muted);
+}
+
+.bar-chart__bar--emphasis {
+  background: var(--chart-blue);
+}
+
+/* Widths are the F1-scores of Table 1 as a percentage of the 0-1 scale */
+.bar-chart__bar--f1-navocr {
+  width: 69.6%;
+}
+
+.bar-chart__bar--f1-llm-35b {
+  width: 42.6%;
+}
+
+.bar-chart__bar--f1-llm-9b {
+  width: 42%;
+}
+
+.bar-chart__bar--f1-ocr {
+  width: 19.1%;
+}
+
+.bar-chart__value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--chart-ink);
+}
+
+/* ---------- Poster ---------- */
+.poster-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+}
+
+.poster-link {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+/* ---------- Mobile ---------- */
+@media screen and (max-width: 768px) {
+  .comparison-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bar-chart__row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.25rem;
+  }
+
+  .bar-chart__label {
+    text-align: left;
+  }
+
+  .chart-card {
+    padding: 1rem;
+  }
+
+  .results-table {
+    font-size: 0.875rem;
+  }
+
+  .results-table.has-long-headers thead th {
+    white-space: normal;
+  }
+
+  .section-lead,
+  .pipeline-steps {
+    font-size: 1rem;
+  }
+}

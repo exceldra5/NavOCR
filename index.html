@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Deployment URL: https://kc-ml2.github.io/NavOCR/
+       Absolute URLs appear only in this <head> (og:url, og:image, twitter:image and the two JSON-LD blocks).
+       If the page moves, update them there; every other path on the page is relative. -->
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="NavOCR: A Dataset Generator for Navigation-Relevant Text Detection in Mobile Robots">
+  <meta name="description" content="NavOCR is a dataset generator for navigation-relevant text detection in mobile robots, built on OCR, open map resources, and CLIP filtering. NeurIPS 2026.">
+  <meta name="keywords" content="NavOCR, navigation-relevant text detection, dataset generator, OCR, scene text detection, mobile robots, robot navigation, NeurIPS 2026">
+  <meta name="author" content="Chaehyeuk Lee, Sehyeon Yoon, Sooyong Shin, Youngsun Je, Jinmyoung Lee, Seula Lee, Tu Vo, Sheir A. Zaheer, Chan Y. Park">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KC Machine Learning Lab">
+  <meta property="og:title" content="NavOCR: A Dataset Generator for Navigation-Relevant Text Detection in Mobile Robots">
+  <meta property="og:description" content="NavOCR is a dataset generator for navigation-relevant text detection in mobile robots, built on OCR, open map resources, and CLIP filtering. NeurIPS 2026.">
+  <meta property="og:url" content="https://kc-ml2.github.io/NavOCR/">
+  <meta property="og:image" content="https://kc-ml2.github.io/NavOCR/static/images/social_preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NavOCR logo: a mobile robot reading a direction sign">
+  <meta property="article:published_time" content="2026-12-02T07:30:44.000Z">
+  <meta property="article:author" content="Chaehyeuk Lee">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="navigation-relevant text detection">
+  <meta property="article:tag" content="dataset generator">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- TODO: add the lab and first-author handles if they exist (unknown, so left out)
+  <meta name="twitter:site" content="@YOUR_TWITTER_HANDLE">
+  <meta name="twitter:creator" content="@AUTHOR_TWITTER_HANDLE">
+  -->
+  <meta name="twitter:title" content="NavOCR: A Dataset Generator for Navigation-Relevant Text Detection in Mobile Robots">
+  <meta name="twitter:description" content="NavOCR is a dataset generator for navigation-relevant text detection in mobile robots, built on OCR, open map resources, and CLIP filtering. NeurIPS 2026.">
+  <meta name="twitter:image" content="https://kc-ml2.github.io/NavOCR/static/images/social_preview.png">
+  <meta name="twitter:image:alt" content="NavOCR logo: a mobile robot reading a direction sign">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="NavOCR: A Dataset Generator for Navigation-Relevant Text Detection in Mobile Robots">
+  <meta name="citation_author" content="Lee, Chaehyeuk">
+  <meta name="citation_author" content="Yoon, Sehyeon">
+  <meta name="citation_author" content="Shin, Sooyong">
+  <meta name="citation_author" content="Je, Youngsun">
+  <meta name="citation_author" content="Lee, Jinmyoung">
+  <meta name="citation_author" content="Lee, Seula">
+  <meta name="citation_author" content="Vo, Tu">
+  <meta name="citation_author" content="Zaheer, Sheir A.">
+  <meta name="citation_author" content="Park, Chan Y.">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="NeurIPS 2026 Evaluations &amp; Datasets Track">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.03322">
+
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <!-- Unused (Adobe PDF viewer SDK is not loaded on this page)
+  <link rel="preconnect" href="https://documentcloud.adobe.com">
+  -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <title>NavOCR: A Dataset Generator for Navigation-Relevant Text Detection</title>
+
+  <!-- Favicon and App Icons -->
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/navocr.css">
+
+  <!-- Non-critical CSS - Load asynchronously -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <!-- Disabled: this stylesheet requests static/webfonts/fa-*.woff2, which the template does not ship (404).
+       Icons are rendered by static/js/fontawesome.all.min.js, which injects the styles it needs.
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  -->
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+  <!-- Fallback for browsers that don't support preload -->
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <!-- Disabled for the same reason as above
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+
+  <!-- Image comparison slider (not part of the template) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/img-comparison-slider@8.0.7/dist/styles.css" integrity="sha384-TYCxyqTqCrHZ0yHG2B7VENYnxnIBGWt8GHLLkGegAYCw+1UkvUd0YpsVPrt+8//z" crossorigin="anonymous">
+
+  <!-- Fonts - Optimized loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Defer non-critical JavaScript -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <!-- Unused (the poster is shown as an image, not through the Adobe PDF viewer)
+  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  -->
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/img-comparison-slider@8.0.7/dist/index.js" integrity="sha384-FCXElAg99YO+h+5Ky3gZ9cVwc8wyg6sq3jn79ugH0u5jh0NR5cvr0hGP+tzpjI+A" crossorigin="anonymous"></script>
+
+  <!-- Structured Data for Academic Papers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "NavOCR: A Dataset Generator for Navigation-Relevant Text Detection in Mobile Robots",
+    "description": "NavOCR is a dataset generator for navigation-relevant text detection in mobile robots, built on OCR, open map resources, and CLIP filtering. NeurIPS 2026.",
+    "author": [
+      { "@type": "Person", "name": "Chaehyeuk Lee", "affiliation": { "@type": "Organization", "name": "KC Machine Learning Lab" } },
+      { "@type": "Person", "name": "Sehyeon Yoon", "affiliation": { "@type": "Organization", "name": "KC Machine Learning Lab" } },
+      { "@type": "Person", "name": "Sooyong Shin", "affiliation": { "@type": "Organization", "name": "KC Machine Learning Lab" } },
+      { "@type": "Person", "name": "Youngsun Je", "affiliation": { "@type": "Organization", "name": "KC Machine Learning Lab" } },
+      { "@type": "Person", "name": "Jinmyoung Lee", "affiliation": { "@type": "Organization", "name": "KC Machine Learning Lab" } },
+      { "@type": "Person", "name": "Seula Lee", "affiliation": { "@type": "Organization", "name": "KC Machine Learning Lab" } },
+      { "@type": "Person", "name": "Tu Vo", "affiliation": { "@type": "Organization", "name": "KC Machine Learning Lab" } },
+      { "@type": "Person", "name": "Sheir A. Zaheer", "affiliation": { "@type": "Organization", "name": "KC Machine Learning Lab" } },
+      { "@type": "Person", "name": "Chan Y. Park", "affiliation": { "@type": "Organization", "name": "KC Machine Learning Lab" } }
+    ],
+    "datePublished": "2026-12-02",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NeurIPS 2026 Evaluations & Datasets Track"
+    },
+    "url": "https://kc-ml2.github.io/NavOCR/",
+    "image": "https://kc-ml2.github.io/NavOCR/static/images/social_preview.png",
+    "sameAs": "https://arxiv.org/abs/2612.03322",
+    "keywords": ["NavOCR", "navigation-relevant text detection", "dataset generator", "OCR", "mobile robots", "robot navigation"],
+    "abstract": "Textual cues provide important navigation-relevant semantic information like room names, store signs, and floor labels. However, conventional optical character recognition (OCR) systems and datasets are designed to detect all visible text, including advertisements and price tags, regardless of their relevance to navigation tasks. This characteristic of OCR can produce noisy semantic cues, making it difficult to identify which text is useful for robot navigation. A straightforward solution is to curate existing OCR datasets by retaining only navigation-relevant text and removing irrelevant annotations, but this process requires substantial manual effort. To address this problem, we introduce NavOCR, a dataset generator for navigation-relevant text detection that does not require manual curation. By leveraging conventional OCR, open map resources, and filtering with a vision-language embedding model, NavOCR identifies which text instances serve as place identifiers for robot navigation and constructs datasets from images available on the web. NavOCR aims to complete the entire process within a single day, from data collection to model training, enabling rapid adaptation to diverse environments and languages. Compact models trained on datasets generated by NavOCR achieve higher detection accuracy and substantially better computational efficiency than large language models and open vocabulary detectors. We further show that detecting navigation-relevant text improves the quality of semantic cues used for localization and mapping in robot navigation applications. Our code is available at https://github.com/kc-ml2/NavOCR.",
+    "isAccessibleForFree": true,
+    "mainEntity": {
+      "@type": "WebPage",
+      "@id": "https://kc-ml2.github.io/NavOCR/"
+    },
+    "about": [
+      { "@type": "Thing", "name": "Scene text detection" },
+      { "@type": "Thing", "name": "Robot navigation" }
+    ]
+  }
+  </script>
+
+  <!-- Website/Organization Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "KC Machine Learning Lab",
+    "url": "https://github.com/kc-ml2",
+    "logo": "https://kc-ml2.github.io/NavOCR/static/images/apple-touch-icon.png",
+    "sameAs": [
+      "https://github.com/kc-ml2"
+    ]
+  }
+  </script>
+</head>
+<body>
+
+
+  <!-- Scroll to Top Button -->
+  <button type="button" class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- Unused template block: More Works Dropdown (no related-works list was provided)
+  <div class="more-works-container">
+    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View More Works from Our Lab">
+      <i class="fas fa-flask"></i>
+      More Works
+      <i class="fas fa-chevron-down dropdown-arrow"></i>
+    </button>
+    <div class="more-works-dropdown" id="moreWorksDropdown">
+      <div class="dropdown-header">
+        <h4>More Works from Our Lab</h4>
+        <button class="close-btn" onclick="toggleMoreWorks()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="works-list">
+        [TODO: Replace with your lab's related works]
+        <a href="https://arxiv.org/abs/PAPER_ID_1" class="work-item" target="_blank">
+          <div class="work-info">
+            [TODO: Replace with actual paper title]
+            <h5>Paper Title 1</h5>
+            [TODO: Replace with brief description]
+            <p>Brief description of the work and its main contribution.</p>
+            [TODO: Replace with venue and year]
+            <span class="work-venue">Conference/Journal 2024</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+        [TODO: Add more related works or remove extra items]
+        <a href="https://arxiv.org/abs/PAPER_ID_2" class="work-item" target="_blank">
+          <div class="work-info">
+            <h5>Paper Title 2</h5>
+            <p>Brief description of the work and its main contribution.</p>
+            <span class="work-venue">Conference/Journal 2023</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+        <a href="https://arxiv.org/abs/PAPER_ID_3" class="work-item" target="_blank">
+          <div class="work-info">
+            <h5>Paper Title 3</h5>
+            <p>Brief description of the work and its main contribution.</p>
+            <span class="work-venue">Conference/Journal 2023</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  End of unused More Works Dropdown -->
+
+  <main id="main-content">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">NavOCR: A Dataset Generator for Navigation-Relevant Text Detection in Mobile Robots</h1>
+
+            <!-- TODO: add personal page links for the authors (none are given in the paper or the repository) -->
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Chaehyeuk Lee<sup>*</sup>,</span>
+              <span class="author-block">Sehyeon Yoon<sup>*</sup>,</span>
+              <span class="author-block">Sooyong Shin<sup>*,&Dagger;</sup>,</span>
+              <span class="author-block">Youngsun Je<sup>*,&Dagger;</sup>,</span>
+              <span class="author-block">Jinmyoung Lee,</span>
+              <span class="author-block">Seula Lee,</span>
+              <span class="author-block">Tu Vo,</span>
+              <span class="author-block">Sheir A. Zaheer,</span>
+              <span class="author-block">Chan Y. Park<sup>&dagger;</sup></span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">KC Machine Learning Lab</span>
+              <br>
+              <span class="publication-venue">NeurIPS 2026 Evaluations &amp; Datasets Track</span>
+              <span class="author-notes">
+                <sup>*</sup>Equal Contribution &nbsp;&middot;&nbsp; <sup>&dagger;</sup>Corresponding Author
+                <br>
+                <sup>&Dagger;</sup>Work done during internships at KC ML2 through the KAIST EE Co-op program
+              </span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2612.03322" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://arxiv.org/pdf/2612.03322" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>PDF</span>
+                  </a>
+                </span>
+
+                <!-- Unused template block: Supplementary button (no supplementary PDF exists)
+                <span class="link-block">
+                  <a href="static/pdfs/supplementary_material.pdf" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Supplementary</span>
+                </a>
+                </span>
+                -->
+
+                <span class="link-block">
+                  <a href="https://github.com/kc-ml2/NavOCR" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>Code</span>
+                  </a>
+                </span>
+
+                <!-- TODO: add a "Generator" button once the generator code and the generated training set are released.
+                     Only the two manually annotated test sets are public today. -->
+                <span class="link-block">
+                  <a href="https://huggingface.co/datasets/ML2/navocr-testsets" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-database"></i></span>
+                    <span>Test Sets</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="#poster" class="button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-image"></i></span>
+                    <span>Poster</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="#BibTeX" class="button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-quote-right"></i></span>
+                    <span>BibTeX</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaser video -->
+  <!-- TODO: this clip is NavOCR.gif from the repository README, converted to MP4. Its boxes carry the label
+       "prominent sign" from an earlier model version; replace it if a newer robot-run recording is available. -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <!-- [html-validate-disable-next no-autoplay -- template teaser behavior: the clip is muted, loops, and has controls to pause it] -->
+        <video id="teaser-video" poster="static/images/teaser-poster.webp" width="1280" height="720" autoplay controls muted loop playsinline preload="metadata">
+          <source src="static/videos/teaser.mp4" type="video/mp4">
+        </video>
+        <p class="subtitle has-text-centered">
+          NavOCR detects only navigation-relevant text, such as store signboards, and ignores irrelevant text such as advertisements and price tags.
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- End teaser video -->
+
+  <!-- Paper abstract -->
+  <section class="section hero is-light" id="abstract">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Textual cues provide important navigation-relevant semantic information like room names, store signs, and floor labels.
+              However, conventional optical character recognition (OCR) systems and datasets are designed to detect all visible text, including advertisements and price tags, regardless of their relevance to navigation tasks.
+              This characteristic of OCR can produce noisy semantic cues, making it difficult to identify which text is useful for robot navigation.
+              A straightforward solution is to curate existing OCR datasets by retaining only navigation-relevant text and removing irrelevant annotations, but this process requires substantial manual effort.
+              To address this problem, we introduce NavOCR, a dataset generator for navigation-relevant text detection that does not require manual curation.
+              By leveraging conventional OCR, open map resources, and filtering with a vision-language embedding model, NavOCR identifies which text instances serve as place identifiers for robot navigation and constructs datasets from images available on the web.
+              NavOCR aims to complete the entire process within a single day, from data collection to model training, enabling rapid adaptation to diverse environments and languages.
+              Compact models trained on datasets generated by NavOCR achieve higher detection accuracy and substantially better computational efficiency than large language models and open vocabulary detectors.
+              We further show that detecting navigation-relevant text improves the quality of semantic cues used for localization and mapping in robot navigation applications.
+              Our code is available at <a href="https://github.com/kc-ml2/NavOCR" target="_blank">https://github.com/kc-ml2/NavOCR</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End paper abstract -->
+
+  <!-- Motivation -->
+  <section class="section" id="motivation">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Motivation</h2>
+      <p class="section-lead">
+        Not all visible text is useful for navigation, and some text can even introduce noise.
+        Conventional OCR systems and datasets are designed to detect all visible text, without distinguishing whether each text instance provides information for navigation.
+        Commercial environments often contain advertisements, price tags, and decorative text, alongside navigation-relevant text.
+        For example, when a robot observes both a price tag and a store name, OCR alone cannot identify which text should be used for place recognition.
+      </p>
+      <p class="section-lead">
+        We define <em>navigation-relevant text</em> as textual elements that can serve as landmarks or place identifiers for place recognition.
+      </p>
+      <figure class="paper-figure">
+        <img src="static/images/fig1-ocr-vs-navocr.webp" width="2048" height="1618" loading="lazy" decoding="async" alt="Two scenes shown twice: conventional OCR boxes every visible string including prices and advertisements, while NavOCR boxes only the store signboards.">
+        <figcaption>
+          Example of result from OCR vs. NavOCR. While OCR detects all visible text including irrelevant ones (e.g., price tags, advertisements), the model trained with NavOCR selectively detects only navigation-relevant text, such as store signboards, floor labels, and room names.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <!-- End motivation -->
+
+  <!-- Dataset generator pipeline -->
+  <section class="section hero is-light" id="generator">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Dataset Generator</h2>
+      <p class="section-lead">
+        The pipeline is built on one assumption: text corresponding to the place name is likely to appear in photographs taken at those locations.
+        Text in an image that is identical or highly similar to the place name can therefore be regarded as navigation-relevant text.
+      </p>
+      <figure class="paper-figure">
+        <img src="static/images/fig2-pipeline.webp" width="2048" height="683" loading="lazy" decoding="async" alt="Four panels of the pipeline: image search by a query text from open map resources, a CLIP filter that removes a menu image, an OCR filter that keeps only the image whose text matches the place name, and the final bounding-box label.">
+        <figcaption>
+          Dataset generation pipeline of NavOCR. Images are collected by query text from open map resources. CLIP-based filter identifies the data with natural-language prompt. Then, OCR filter selects data according to text similarity. The final label is a bounding box from OCR.
+        </figcaption>
+      </figure>
+      <ol class="pipeline-steps">
+        <li>
+          <strong>Query text extraction from open map resources.</strong>
+          NavOCR first retrieves places from open map resources such as OpenStreetMap using category keywords such as <em>hospital</em>, <em>bakery</em>, <em>shop</em>, <em>store</em>, and <em>restaurant</em>.
+          The name of each retrieved place is then added to a query text list for image search.
+        </li>
+        <li>
+          <strong>Image collection using a query text list.</strong>
+          For each name in the query text list, NavOCR searches for associated photographic images using multiple search engines.
+          License filters provided by search engines can be used to prioritize images that are available for research use.
+          In our experiments, we collect 20 images per name query.
+        </li>
+        <li>
+          <strong>First filtering: CLIP-based filtering.</strong>
+          Irrelevant images can still be collected, such as those showing products in stores or restaurant menu boards.
+          We use the text prompt &ldquo;an exterior photo of the place or a photo that includes a signboard&rdquo; as the CLIP label, and images with a CLIP score below 0.7 are excluded.
+        </li>
+        <li>
+          <strong>Second filtering: text-based filtering.</strong>
+          Conventional OCR is applied to the filtered images, and the similarity between each OCR-detected text string and the corresponding place name is calculated using the normalized Levenshtein distance.
+          Only images containing at least one text string with a similarity score of 0.5 or higher are retained.
+        </li>
+        <li>
+          <strong>Label generation.</strong>
+          From the images that passed both filtering stages, bounding boxes of text segments extracted via OCR exhibiting a high similarity to the corresponding place name are selected as labels.
+        </li>
+      </ol>
+    </div>
+  </section>
+  <!-- End dataset generator pipeline -->
+
+  <!-- Sample gallery (comparison sliders; not part of the template) -->
+  <!-- TODO: the generated training images are web images that cannot be redistributed, so no "original vs. generated label"
+       pairs are shown. The sliders below use the comparison pairs published in the paper (Fig. 1) and in NeurIPS2026/README.md. -->
+  <section class="section" id="gallery">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Sample Gallery</h2>
+      <p class="section-lead has-text-centered">Drag the divider to compare the two results on the same image.</p>
+
+      <h3 class="title is-4 subsection-title">Generated labels: LLM generator vs. NavOCR generator</h3>
+      <p class="section-lead">
+        The LLM generator gets the same OCR strings as the NavOCR generator, but no place name from map resources, and picks the place names itself.
+      </p>
+      <p class="box-legend">
+        <span><span class="box-legend__key box-legend__key--correct"></span>kept, correct</span>
+        <span><span class="box-legend__key box-legend__key--wrong"></span>kept, wrong</span>
+      </p>
+      <div class="comparison-grid">
+        <div class="comparison-item">
+          <img-comparison-slider>
+            <figure slot="first">
+              <img src="static/images/gallery/generator-1-llm.webp" width="538" height="404" loading="lazy" decoding="async" alt="Coffee shop storefront labeled by the LLM generator: the signboard is boxed in green, and a slogan and another string are boxed in red.">
+              <figcaption>LLM generator</figcaption>
+            </figure>
+            <figure slot="second">
+              <img src="static/images/gallery/generator-1-navocr.webp" width="538" height="404" loading="lazy" decoding="async" alt="The same storefront labeled by the NavOCR generator: only the signboard is boxed in green.">
+              <figcaption>NavOCR generator</figcaption>
+            </figure>
+          </img-comparison-slider>
+          <p class="comparison-caption">Ground truth: OOZY COFFEE. LLM generator: Qwen3.5-9B.</p>
+        </div>
+        <div class="comparison-item">
+          <img-comparison-slider>
+            <figure slot="first">
+              <img src="static/images/gallery/generator-2-llm.webp" width="538" height="403" loading="lazy" decoding="async" alt="Building entrance labeled by the LLM generator: the main sign is boxed in green, and several smaller words below it are boxed in red.">
+              <figcaption>LLM generator</figcaption>
+            </figure>
+            <figure slot="second">
+              <img src="static/images/gallery/generator-2-navocr.webp" width="538" height="403" loading="lazy" decoding="async" alt="The same entrance labeled by the NavOCR generator: only the main sign is boxed in green.">
+              <figcaption>NavOCR generator</figcaption>
+            </figure>
+          </img-comparison-slider>
+          <p class="comparison-caption">Ground truth: GROUND B. LLM generator: Qwen3.5-9B.</p>
+        </div>
+      </div>
+
+      <h3 class="title is-4 subsection-title">Detection: conventional OCR vs. model trained with NavOCR</h3>
+      <div class="comparison-grid">
+        <div class="comparison-item">
+          <img-comparison-slider>
+            <figure slot="first">
+              <img src="static/images/gallery/ocr-vs-navocr-1-ocr.webp" width="778" height="536" loading="lazy" decoding="async" alt="Electronics store in a mall: conventional OCR boxes the store sign, discount signs, price tags, and text on an advertising display.">
+              <figcaption>OCR</figcaption>
+            </figure>
+            <figure slot="second">
+              <img src="static/images/gallery/ocr-vs-navocr-1-navocr.webp" width="778" height="536" loading="lazy" decoding="async" alt="The same scene: the NavOCR-trained model boxes only the store sign.">
+              <figcaption>NavOCR</figcaption>
+            </figure>
+          </img-comparison-slider>
+        </div>
+        <div class="comparison-item">
+          <img-comparison-slider>
+            <figure slot="first">
+              <img src="static/images/gallery/ocr-vs-navocr-2-ocr.webp" width="1024" height="848" loading="lazy" decoding="async" alt="Clothing store front: conventional OCR boxes the store sign, smaller repeated logos, and a sale poster.">
+              <figcaption>OCR</figcaption>
+            </figure>
+            <figure slot="second">
+              <img src="static/images/gallery/ocr-vs-navocr-2-navocr.webp" width="1024" height="848" loading="lazy" decoding="async" alt="The same store front: the NavOCR-trained model boxes only the store sign.">
+              <figcaption>NavOCR</figcaption>
+            </figure>
+          </img-comparison-slider>
+        </div>
+      </div>
+      <p class="comparison-caption">
+        While OCR detects all visible text including irrelevant ones (e.g., price tags, advertisements), the model trained with NavOCR selectively detects only navigation-relevant text.
+      </p>
+
+      <h3 class="title is-4 subsection-title">Detection: PP-OCRv5 + LLM reranker vs. model trained with NavOCR</h3>
+      <div class="comparison-grid">
+        <div class="comparison-item">
+          <img-comparison-slider>
+            <figure slot="first">
+              <img src="static/images/gallery/detector-1-llm.webp" width="538" height="404" loading="lazy" decoding="async" alt="Optical shop behind glass: the LLM reranker keeps the shop sign and also several brand names and reflected text inside the shop.">
+              <figcaption>LLM reranker</figcaption>
+            </figure>
+            <figure slot="second">
+              <img src="static/images/gallery/detector-1-navocr.webp" width="538" height="404" loading="lazy" decoding="async" alt="The same shop: the NavOCR-trained model boxes only the shop sign.">
+              <figcaption>NavOCR</figcaption>
+            </figure>
+          </img-comparison-slider>
+        </div>
+        <div class="comparison-item">
+          <img-comparison-slider>
+            <figure slot="first">
+              <img src="static/images/gallery/detector-2-llm.webp" width="538" height="499" loading="lazy" decoding="async" alt="Dessert shop: the LLM reranker keeps the illuminated shop sign and also menu text on the counter.">
+              <figcaption>LLM reranker</figcaption>
+            </figure>
+            <figure slot="second">
+              <img src="static/images/gallery/detector-2-navocr.webp" width="538" height="499" loading="lazy" decoding="async" alt="The same dessert shop: the NavOCR-trained model boxes only the illuminated shop sign.">
+              <figcaption>NavOCR</figcaption>
+            </figure>
+          </img-comparison-slider>
+        </div>
+      </div>
+      <p class="comparison-caption">
+        PP-OCRv5 finds every text box at inference time, and an LLM (Qwen3.5-9B) keeps the boxes whose text names a place.
+      </p>
+    </div>
+  </section>
+  <!-- End sample gallery -->
+
+  <!-- Dataset statistics -->
+  <!-- Every number in this section is taken from the paper (Sections 3 and 4, Appendix A.1). -->
+  <section class="section hero is-light" id="dataset">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Dataset</h2>
+
+      <p class="table-caption" id="caption-dataset-statistics">
+        Dataset statistics reported in the paper.
+      </p>
+      <div class="table-container">
+        <table class="table is-fullwidth results-table stats-table" aria-describedby="caption-dataset-statistics">
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="stats-group">
+              <th scope="rowgroup" colspan="2">Training dataset generated by NavOCR</th>
+            </tr>
+            <tr>
+              <th scope="row">Images</th>
+              <td>15,000</td>
+            </tr>
+            <tr>
+              <th scope="row">Dataset split</th>
+              <td>70 : 15 : 15</td>
+            </tr>
+            <tr>
+              <th scope="row">Images collected per name query</th>
+              <td>20</td>
+            </tr>
+            <tr>
+              <th scope="row">CLIP score threshold (first filter)</th>
+              <td>0.7</td>
+            </tr>
+            <tr>
+              <th scope="row">Text similarity threshold (second filter)</th>
+              <td>0.5</td>
+            </tr>
+            <tr>
+              <th scope="row">Images unrelated to the queried place or without navigation-relevant text</th>
+              <td>Approximately 6% (retained during training)</td>
+            </tr>
+            <tr>
+              <th scope="row">Manual curation</th>
+              <td>None</td>
+            </tr>
+          </tbody>
+          <tbody>
+            <tr class="stats-group">
+              <th scope="rowgroup" colspan="2">Manually annotated test set</th>
+            </tr>
+            <tr>
+              <th scope="row">Images with bounding box annotations</th>
+              <td>1,554</td>
+            </tr>
+            <tr>
+              <th scope="row">Images with text-transcription annotations</th>
+              <td>304</td>
+            </tr>
+            <tr>
+              <th scope="row">Locations</th>
+              <td>8</td>
+            </tr>
+            <tr>
+              <th scope="row">Environment types</th>
+              <td>Shopping malls, a convention center, outdoor commercial streets</td>
+            </tr>
+            <tr>
+              <th scope="row">Navigation-relevant text categories</th>
+              <td>Signboards, room names, floor labels</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-card">
+        <p class="chart-title">Pipeline runtime, from data collection to model training</p>
+        <div class="segmented-bar" role="img" aria-label="Pipeline runtime: data collection approximately 10 hours, filtering 6 hours, model training 6 hours.">
+          <span class="segmented-bar__part segmented-bar__part--collection" title="Data collection: approximately 10 hours">&asymp;10 h</span>
+          <span class="segmented-bar__part segmented-bar__part--filtering" title="Filtering: 6 hours">6 h</span>
+          <span class="segmented-bar__part segmented-bar__part--training" title="Model training: 6 hours">6 h</span>
+        </div>
+        <p class="chart-legend">
+          <span><span class="chart-swatch chart-swatch--collection"></span>Data collection</span>
+          <span><span class="chart-swatch chart-swatch--filtering"></span>Filtering</span>
+          <span><span class="chart-swatch chart-swatch--training"></span>Model training</span>
+        </p>
+        <p class="chart-note">
+          In our experiments, data collection took approximately 10 hours, followed by 6 hours for filtering and another 6 hours for model training.
+          Thus, the entire process, from data collection to model training, can be completed within a single day.
+        </p>
+      </div>
+
+      <figure class="paper-figure">
+        <img src="static/images/fig3-test-set.webp" width="2048" height="312" loading="lazy" decoding="async" alt="Five test set photographs: a street-level cafe, two shopping mall storefronts, a convention center information desk, and a walkway with a floor label.">
+        <figcaption>
+          Test set for evaluating navigation-relevant text detection. The dataset covers shopping malls, a convention center, and outdoor commercial streets, and includes three categories of navigation-relevant text: signboards, room names, and floor labels. All manually annotated.
+        </figcaption>
+      </figure>
+
+      <p class="section-lead">
+        The test set is available at <a href="https://huggingface.co/datasets/ML2/navocr-testsets" target="_blank">huggingface.co/datasets/ML2/navocr-testsets</a>.
+      </p>
+      <!-- Source of the next paragraph: NeurIPS2026/README.md ("Data and model availability"), not the paper. -->
+      <p class="section-lead">
+        We planned to release the complete generated training set and its web search-based collection code.
+        However, the Google Search API used in our experiments is no longer available to new users, and current API terms restrict data storage, redistribution, and AI use.
+        We are exploring an alternative API, but cannot commit to releasing these resources yet.
+      </p>
+    </div>
+  </section>
+  <!-- End dataset statistics -->
+
+  <!-- Benchmark results (tables transcribed from the paper; not part of the template) -->
+  <section class="section" id="results">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Results</h2>
+
+      <h3 class="title is-4 subsection-title">Dataset quality</h3>
+      <p class="table-caption" id="caption-dataset-quality">
+        Comparison of text selections made by different dataset generators against human-selected text as ground truth (GT) on 304 images.
+        The best-performing configuration among six prompts is reported for each LLM-based generator.
+        The NavOCR generator achieves the highest F1-score, substantially outperforming LLM generators.
+      </p>
+      <div class="table-container">
+        <table class="table is-fullwidth is-hoverable results-table" aria-describedby="caption-dataset-quality">
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col">F1-score</th>
+              <th scope="col">Precision</th>
+              <th scope="col">Recall</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-ours">
+              <th scope="row">NavOCR generator (Ours)</th>
+              <td><strong>0.696</strong></td>
+              <td><strong>0.574</strong></td>
+              <td>0.886</td>
+            </tr>
+            <tr>
+              <th scope="row">Unfiltered OCR</th>
+              <td>0.191</td>
+              <td>0.107</td>
+              <td><strong>0.895</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">LLM generator (Qwen3.5-9B)</th>
+              <td>0.420</td>
+              <td>0.289</td>
+              <td>0.772</td>
+            </tr>
+            <tr>
+              <th scope="row">LLM generator (Qwen3.5-35B-A3B)</th>
+              <td>0.426</td>
+              <td>0.301</td>
+              <td>0.729</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-card">
+        <p class="chart-title">F1-score against human-selected text (304 images)</p>
+        <div class="bar-chart">
+          <div class="bar-chart__row" title="NavOCR generator (Ours): F1-score 0.696">
+            <span class="bar-chart__label">NavOCR generator (Ours)</span>
+            <span class="bar-chart__track">
+              <span class="bar-chart__bar bar-chart__bar--emphasis bar-chart__bar--f1-navocr"></span>
+              <span class="bar-chart__value">0.696</span>
+            </span>
+          </div>
+          <div class="bar-chart__row" title="LLM generator (Qwen3.5-35B-A3B): F1-score 0.426">
+            <span class="bar-chart__label">LLM generator (Qwen3.5-35B-A3B)</span>
+            <span class="bar-chart__track">
+              <span class="bar-chart__bar bar-chart__bar--f1-llm-35b"></span>
+              <span class="bar-chart__value">0.426</span>
+            </span>
+          </div>
+          <div class="bar-chart__row" title="LLM generator (Qwen3.5-9B): F1-score 0.420">
+            <span class="bar-chart__label">LLM generator (Qwen3.5-9B)</span>
+            <span class="bar-chart__track">
+              <span class="bar-chart__bar bar-chart__bar--f1-llm-9b"></span>
+              <span class="bar-chart__value">0.420</span>
+            </span>
+          </div>
+          <div class="bar-chart__row" title="Unfiltered OCR: F1-score 0.191">
+            <span class="bar-chart__label">Unfiltered OCR</span>
+            <span class="bar-chart__track">
+              <span class="bar-chart__bar bar-chart__bar--f1-ocr"></span>
+              <span class="bar-chart__value">0.191</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="title is-4 subsection-title">Text detection performance</h3>
+      <p class="table-caption" id="caption-detection-performance">
+        Navigation-relevant text detection performance of models fine-tuned on datasets generated by NavOCR and an LLM-based pipeline.
+        Both datasets contain the same 15,000 training images, differing only in their annotations.
+        Evaluation is conducted on 1,554 manually annotated test images.
+        NavOCR-trained models achieve higher AP@0.25 across all architectures and higher average AP@0.50, while LLM-trained models achieve higher average AP@0.75.
+      </p>
+      <div class="table-container">
+        <table class="table is-fullwidth is-hoverable results-table" aria-describedby="caption-detection-performance">
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col">AP@0.25</th>
+              <th scope="col">AP@0.50</th>
+              <th scope="col">AP@0.75</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">PP-YOLOE (NavOCR)</th>
+              <td><strong>0.827</strong></td>
+              <td><strong>0.711</strong></td>
+              <td>0.147</td>
+            </tr>
+            <tr>
+              <th scope="row">PP-YOLOE (LLM)</th>
+              <td>0.693</td>
+              <td>0.622</td>
+              <td><strong>0.349</strong></td>
+            </tr>
+          </tbody>
+          <tbody>
+            <tr>
+              <th scope="row">RT-DETRv2 (NavOCR)</th>
+              <td><strong>0.787</strong></td>
+              <td><strong>0.676</strong></td>
+              <td><strong>0.153</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">RT-DETRv2 (LLM)</th>
+              <td>0.624</td>
+              <td>0.356</td>
+              <td>0.068</td>
+            </tr>
+          </tbody>
+          <tbody>
+            <tr>
+              <th scope="row">PP-OCRv5 mobile_det (NavOCR)</th>
+              <td><strong>0.594</strong></td>
+              <td>0.423</td>
+              <td>0.064</td>
+            </tr>
+            <tr>
+              <th scope="row">PP-OCRv5 mobile_det (LLM)</th>
+              <td>0.530</td>
+              <td><strong>0.444</strong></td>
+              <td><strong>0.162</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="title is-4 subsection-title">Inference speed</h3>
+      <!-- TODO: the paper is inconsistent here. This table follows the main text (Table 3). The appendix table of all
+           prompts lists PP-OCRv5 (NavOCR) as 0.463 / 0.344, and the appendix spells the GroundingDINO prompts with
+           "frontstore sign" and a different order. Confirm which is correct. -->
+      <p class="table-caption" id="caption-inference-speed">
+        Inference speed &amp; detection results for navigation-relevant text detection on an independent manually annotated dataset.
+        The model trained with NavOCR achieves the best performance in terms of both accuracy and efficiency.
+        For each LLM size, we tested six different prompts and selected the best-performing one.
+        GroundingDINO prompt A: &ldquo;signboard. shop sign. storefront sign. signboard text. floor label. shop sign text.&rdquo;
+        GroundingDINO prompt B: &ldquo;signboard. shop sign. storefront sign. floor label. text in signboard. text in shop sign.&rdquo;
+      </p>
+      <div class="table-container">
+        <table class="table is-fullwidth is-hoverable results-table" aria-describedby="caption-inference-speed">
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col">AP@0.25</th>
+              <th scope="col">AP@0.50</th>
+              <th scope="col">FPS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-ours">
+              <th scope="row">PP-YOLOE (NavOCR)</th>
+              <td><strong>0.827</strong></td>
+              <td><strong>0.711</strong></td>
+              <td>111.1</td>
+            </tr>
+            <tr>
+              <th scope="row">RT-DETRv2 (NavOCR)</th>
+              <td>0.787</td>
+              <td>0.676</td>
+              <td><strong>142.9</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">PP-OCRv5 (NavOCR)</th>
+              <td>0.594</td>
+              <td>0.423</td>
+              <td>68.0</td>
+            </tr>
+          </tbody>
+          <tbody>
+            <tr>
+              <th scope="row">PP-OCRv5 + LLM reranker (Qwen3.5-0.8B)</th>
+              <td>0.199</td>
+              <td>0.162</td>
+              <td>8.4</td>
+            </tr>
+            <tr>
+              <th scope="row">PP-OCRv5 + LLM reranker (Qwen3.5-2B)</th>
+              <td>0.224</td>
+              <td>0.183</td>
+              <td>8.1</td>
+            </tr>
+            <tr>
+              <th scope="row">PP-OCRv5 + LLM reranker (Qwen3.5-4B)</th>
+              <td>0.226</td>
+              <td>0.183</td>
+              <td>5.3</td>
+            </tr>
+            <tr>
+              <th scope="row">PP-OCRv5 + LLM reranker (Qwen3.5-9B)</th>
+              <td>0.266</td>
+              <td>0.220</td>
+              <td>5.2</td>
+            </tr>
+          </tbody>
+          <tbody>
+            <tr>
+              <th scope="row">GroundingDINO-base (prompt A)</th>
+              <td>0.592</td>
+              <td>0.546</td>
+              <td>12.3</td>
+            </tr>
+            <tr>
+              <th scope="row">GroundingDINO-base (prompt B)</th>
+              <td>0.388</td>
+              <td>0.343</td>
+              <td>11.6</td>
+            </tr>
+            <tr>
+              <th scope="row">GroundingDINO-tiny (prompt A)</th>
+              <td>0.520</td>
+              <td>0.449</td>
+              <td>17.2</td>
+            </tr>
+            <tr>
+              <th scope="row">GroundingDINO-tiny (prompt B)</th>
+              <td>0.446</td>
+              <td>0.375</td>
+              <td>15.6</td>
+            </tr>
+            <tr>
+              <th scope="row">YOLO-World</th>
+              <td>0.071</td>
+              <td>0.054</td>
+              <td>19.6</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-note">
+        All evaluations are conducted on a system equipped with an Intel Core i7-13700K CPU, 64 GB of RAM, and a single NVIDIA RTX 4090 GPU.
+      </p>
+      <figure class="paper-figure">
+        <img src="static/images/fig4-detection-comparison.webp" width="2048" height="871" loading="lazy" decoding="async" alt="Two storefronts processed by three methods. NavOCR boxes only the store names; Grounding DINO and the LLM reranker also box a sale banner or miss a store name.">
+        <figcaption>
+          Examples of navigation-relevant text detection results. A text detection model trained with NavOCR focuses on navigation-relevant text, whereas Grounding DINO and LLM reranker (Qwen3.5-9B) detect a broader set of text instances like advertisements or fail to consistently identify navigation-relevant text.
+        </figcaption>
+      </figure>
+
+      <h3 class="title is-4 subsection-title">Downstream applications</h3>
+      <p class="table-caption" id="caption-localization">
+        Results of localization on visitor maps.
+        We replace the vanilla OCR module used in a prior study (Radwan et al., 2016) with a navigation-relevant text detection model trained with NavOCR.
+        The method with NavOCR achieves higher localization accuracy.
+      </p>
+      <div class="table-container">
+        <table class="table is-fullwidth is-hoverable results-table has-long-headers" aria-describedby="caption-localization">
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col">Recall@1 (20&nbsp;m &times; 20&nbsp;m grid)</th>
+              <th scope="col">Recall@1 (10&nbsp;m &times; 10&nbsp;m grid)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Radwan et al. (2016) + vanilla PP-OCRv5</th>
+              <td>0.745</td>
+              <td>0.466</td>
+            </tr>
+            <tr class="is-ours">
+              <th scope="row">Radwan et al. (2016) + fine-tuned PP-OCRv5 (Ours)</th>
+              <td><strong>0.813</strong></td>
+              <td><strong>0.576</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="table-caption" id="caption-text-mapping">
+        Text mapping results in a large scale indoor shopping mall.
+        We compare the same simplified TextSLAM mapping pipeline using either vanilla OCR or the navigation-relevant text detection model.
+        Performance is evaluated over five trajectories totaling 640 m with 41 text instances.
+        Reprojection error and FPS are reported to measure mapping accuracy and computational efficiency, respectively.
+      </p>
+      <div class="table-container">
+        <table class="table is-fullwidth is-hoverable results-table has-long-headers" aria-describedby="caption-text-mapping">
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col">FPS</th>
+              <th scope="col">Reprojection error [px], mean (SD)</th>
+              <th scope="col">Location offset (@10&nbsp;m)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">TextSLAM + vanilla PP-OCRv5</th>
+              <td>57.39</td>
+              <td>22.261 (27.32)</td>
+              <td>37.2 cm</td>
+            </tr>
+            <tr class="is-ours">
+              <th scope="row">TextSLAM + fine-tuned PP-OCRv5</th>
+              <td><strong>68.64</strong></td>
+              <td><strong>20.283</strong> (9.94)</td>
+              <td><strong>33.9 cm</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="paper-figure">
+        <img src="static/images/fig6-text-instance-mapping.webp" width="2048" height="729" loading="lazy" decoding="async" alt="Text instance maps built with visual SLAM. The map built with conventional OCR contains extra instances circled in red; the map built with NavOCR contains only store names.">
+        <figcaption>
+          Examples of text instance mapping. The left image shows a real-world map generated by visual SLAM, with text instances overlaid on it. The two images on the right show results from another real-world environment using vanilla OCR and a text detection model trained with NavOCR, respectively. In the vanilla OCR case, the instances marked with red circles include advertisements, price tags, and reflected text, resulting in a map with more unnecessary information for human interpretation.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <!-- End benchmark results -->
+
+
+  <!-- Unused template block: Image carousel
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container">
+        <div id="results-carousel" class="carousel results-carousel">
+         <div class="item">
+          [TODO: Replace with your research result images]
+          <img src="static/images/carousel1.jpg" alt="First research result visualization" loading="lazy"/>
+          [TODO: Replace with description of this result]
+          <h2 class="subtitle has-text-centered">
+            First image description.
+          </h2>
+        </div>
+        <div class="item">
+          [Your image here]
+          <img src="static/images/carousel2.jpg" alt="Second research result visualization" loading="lazy"/>
+          <h2 class="subtitle has-text-centered">
+            Second image description.
+          </h2>
+        </div>
+        <div class="item">
+          [Your image here]
+          <img src="static/images/carousel3.jpg" alt="Third research result visualization" loading="lazy"/>
+          <h2 class="subtitle has-text-centered">
+           Third image description.
+         </h2>
+       </div>
+       <div class="item">
+        [Your image here]
+        <img src="static/images/carousel4.jpg" alt="Fourth research result visualization" loading="lazy"/>
+        <h2 class="subtitle has-text-centered">
+          Fourth image description.
+        </h2>
+      </div>
+    </div>
+  </div>
+  </div>
+  </section>
+  End of unused image carousel -->
+
+
+  <!-- Unused template block: Youtube video (no presentation video exists)
+  <section class="hero is-small is-light">
+    <div class="hero-body">
+      <div class="container">
+        [Paper video.]
+        <h2 class="title is-3">Video Presentation</h2>
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+
+            <div class="publication-video">
+              [TODO: Replace with your YouTube video ID]
+              <iframe src="https://www.youtube.com/embed/JkaxUblCGz0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  End of unused youtube video -->
+
+
+  <!-- Unused template block: Video carousel
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container">
+        <h2 class="title is-3">Another Carousel</h2>
+        <div id="results-carousel" class="carousel results-carousel">
+          <div class="item item-video1">
+            [TODO: Add poster image for better preview]
+            <video poster="" id="video1" controls muted loop height="100%" preload="metadata">
+              [Your video file here]
+              <source src="static/videos/carousel1.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="item item-video2">
+            [TODO: Add poster image for better preview]
+            <video poster="" id="video2" controls muted loop height="100%" preload="metadata">
+              [Your video file here]
+              <source src="static/videos/carousel2.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="item item-video3">
+            [TODO: Add poster image for better preview]
+            <video poster="" id="video3" controls muted loop height="100%" preload="metadata">
+              [Your video file here]
+              <source src="static/videos/carousel3.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  End of unused video carousel -->
+
+
+  <!-- Paper poster -->
+  <section class="hero is-small is-light" id="poster">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Poster</h2>
+
+        <a class="poster-image" href="https://neurips.cc/virtual/2026/poster/139357" target="_blank">
+          <img src="static/images/poster.webp" width="2048" height="1317" loading="lazy" decoding="async" alt="NavOCR poster for NeurIPS 2026, covering the dataset generator, generated dataset quality, the detection benchmark, and downstream tasks.">
+        </a>
+        <p class="poster-link">
+          <a href="https://neurips.cc/virtual/2026/poster/139357" target="_blank">View the poster page on NeurIPS 2026</a>
+        </p>
+
+        <!-- Unused template block: PDF poster viewer.
+             TODO: only a PNG of the poster was found (on neurips.cc). If the poster PDF becomes available,
+             add it as static/pdfs/poster.pdf and restore this viewer.
+        <iframe  src="static/pdfs/sample.pdf" width="100%" height="550">
+            </iframe>
+        -->
+
+      </div>
+    </div>
+  </section>
+  <!-- End paper poster -->
+
+
+  <!-- BibTeX citation -->
+  <!-- TODO: this is the entry arXiv provides. Replace it with the NeurIPS 2026 proceedings entry once it is published. -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button type="button" class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@misc{lee2026navocrdatasetgeneratornavigationrelevant,
+  title={NavOCR: A Dataset Generator for Navigation-Relevant Text Detection in Mobile Robots},
+  author={Chaehyeuk Lee and Sehyeon Yoon and Sooyong Shin and Youngsun Je and Jinmyoung Lee and Seula Lee and Tu Vo and Sheir A. Zaheer and Chan Y. Park},
+  year={2026},
+  eprint={2612.03322},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2612.03322}
+}</code></pre>
+    </div>
+  </section>
+  <!-- End BibTeX citation -->
+
+
+  <!-- License (not part of the template) -->
+  <section class="section hero is-light" id="license">
+    <div class="container is-max-desktop content">
+      <h2 class="title">License</h2>
+      <p>
+        Code: <a href="https://github.com/kc-ml2/NavOCR/blob/main/LICENSE" target="_blank">Apache License 2.0</a>.
+        Test sets: <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a>.
+      </p>
+
+      <!-- TODO: Acknowledgements. The paper has no acknowledgements section, so nothing is shown.
+      <h2 class="title">Acknowledgements</h2>
+      <p>...</p>
+      -->
+    </div>
+  </section>
+  <!-- End license -->
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Statcounter tracking code -->
+
+  <!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+
+  <!-- End of Statcounter Code -->
+
+</body>
+</html>
