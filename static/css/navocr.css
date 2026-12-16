@@ -129,6 +129,12 @@ img-comparison-slider figure {
   margin: 0;
 }
 
+/* The CDN stylesheet sets the second slot to display: unset (inline), which collapses the
+   containing block of its absolutely positioned caption and pushes it out of view. */
+img-comparison-slider.rendered figure[slot="second"] {
+  display: block;
+}
+
 img-comparison-slider img {
   display: block;
   width: 100%;
