@@ -436,3 +436,18 @@ img-comparison-slider [slot="second"] figcaption {
     font-size: 1rem;
   }
 }
+
+/* Detection sliders, variant C: widths split by aspect ratio so heights match */
+.comparison-grid--match {
+  display: flex;
+}
+
+.comparison-grid--match .comparison-item {
+  flex: calc(var(--ar)) 1 0;
+}
+
+@media screen and (max-width: 768px) {
+  .comparison-grid--match {
+    display: grid;
+  }
+}
